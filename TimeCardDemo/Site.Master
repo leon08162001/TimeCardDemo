@@ -1,0 +1,124 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TimeCardDemo.Site" %>
+<%@ Import Namespace="TimeCardDemo.vo"%>
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title><%: Page.Title %></title>
+    <%--<asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>--%>
+    <link rel="shortcut icon" type="image/x-icon" href="images/ReadyCom.ico" />
+    <link rel="stylesheet" href="css/flyoutMenu2.css" />
+    <link rel="stylesheet" href="css/jquery-ui.css" />
+    <script src='<%= ResolveUrl("~/Scripts/jquery-3.3.1.min.js") %>' type="text/javascript"></script>
+    <script src='<%= ResolveUrl("~/Scripts/jquery-migrate-1.4.1.min.js") %>' type="text/javascript"></script>
+    <script src='<%= ResolveUrl("~/Scripts/jquery-ui.min.js") %>' type="text/javascript"></script>
+    <script src='<%= ResolveUrl("~/Scripts/jquery.cookie.js") %>' type="text/javascript"></script>
+    <script src='<%= ResolveUrl("~/Scripts/jquery.blockUI.js") %>' type="text/javascript"></script>
+    <script type="text/javascript">
+        var req;
+        //鎖上一頁
+        history.forward();
+
+        function changeAction(action) {
+            //alert(action);
+            document.forms[0].action = action;
+            setTimeout(function () { blockUIForDownload(); }, 1);
+            document.forms[0].submit();
+        }
+        function logOut() {
+            if (confirm('Are you sure you want to log out?')) {
+                var url = '../ajax/CalendarAction.ashx?command=logOut';
+                if (window.XMLHttpRequest) {
+                    req = new XMLHttpRequest();
+                } else if (window.ActiveXObject) {
+                    req = new ActiveXObject("Microsoft.XMLHTTP");
+                }
+                req.open("Get", url, true);
+                req.onreadystatechange = callbackLogOut;//callback;
+                req.send(null);
+            }
+        }
+
+        function callbackLogOut() {
+            if (req.readyState == 4) {
+                if (req.status == 200) {
+                    window.location = '../login.aspx';
+                }
+                else if (req.status == 440) {
+                    window.location = '../login.aspx';
+                }
+            }
+        }
+
+        function blockUIForDownload() {
+            var token = new Date().getTime(); //use the current timestamp as the token value
+            $('#download_token_value').val(token);
+            $.blockUI({ message: '<img src="../images/process.gif" />' });
+            //每隔1000毫秒執行一次function 
+            fileDownloadCheckTimer = window.setInterval(function () {
+                var cookieValue = $.cookie('fileDownloadToken');
+                if (cookieValue == token) {
+                    alert('aaa');
+                    finishDownload();
+                }
+            }, 1000);
+            //fileDownloadCheckTimer = window.setInterval(finishDownload, 1000);
+        }
+        function finishDownload() {
+            window.clearInterval(fileDownloadCheckTimer);//// 清空定時器 
+            $.cookie('fileDownloadToken', null); //clears this cookie value
+            $.unblockUI();
+        }
+    </script>
+    <style type="text/css">
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .cssBenner {
+            background-image: url("../images/Banner2.jpg");
+            background-repeat: no-repeat;
+            background-position: 100%;
+            /*background-size: 1340px;*/
+        }
+        .cssBenner1 {
+            background-image: url("images/Banner2.jpg");
+            background-repeat: no-repeat;
+            background-position: 100%;
+            /*background-size: 1340px;*/
+        }
+    </style>
+</head>
+<body style="margin-left='5';" onkeyup="doSend();">
+    <form id="form1" runat="server">
+        <% 
+            if (System.IO.Path.GetFileName(Request.Url.AbsolutePath).ToUpper().Equals("LOGIN"))
+            {
+        %>
+                <table width="100%" class='cssBenner1'>
+        <% 
+            }
+            else
+            {
+        %>
+                <table width="100%" class='cssBenner'>
+        <%
+            }
+        %>
+            <tr>
+                <td height="142" align="left">
+                    <asp:Image ID="Image1" ImageUrl="~/images/logo.png" runat="server" />
+                </td>
+            </tr>
+        </table>
+        <asp:PlaceHolder ID="Menu" runat="server"></asp:PlaceHolder>
+        <div>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
