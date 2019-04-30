@@ -87,6 +87,7 @@ namespace DataAccess.DB
             {
                 DbCon = new OracleConnection();
                 Cmd = new OracleCommand();
+                (Cmd as OracleCommand).FetchSize = (Cmd as OracleCommand).FetchSize * 8;
                 Para = new OracleParameter();
                 IDa = new OracleDataAdapter();
             }
@@ -707,6 +708,7 @@ namespace DataAccess.DB
                 else if (Datatype == dbtype.Oracle)
                 {
                     Da = new OracleDataAdapter(strSQL, (OracleConnection)DbCon);
+                    (Da.SelectCommand as OracleCommand).FetchSize = (Da.SelectCommand as OracleCommand).FetchSize * 8;
                     Da.Fill(dt);
                 }
                 else if (Datatype == dbtype.MySql)
@@ -760,6 +762,7 @@ namespace DataAccess.DB
                 else if (Datatype == dbtype.Oracle)
                 {
                     Da = new OracleDataAdapter(strSQL, (OracleConnection)DbCon);
+                    (Da.SelectCommand as OracleCommand).FetchSize = (Da.SelectCommand as OracleCommand).FetchSize * 8;
                     Da.Fill(Ds, TableName);
                 }
                 else if (Datatype == dbtype.MySql)
@@ -811,6 +814,7 @@ namespace DataAccess.DB
                 else if (Datatype == dbtype.Oracle)
                 {
                     OracleCommand command = new OracleCommand(strSQL, (OracleConnection)DbCon);
+                    command.FetchSize = command.FetchSize * 8;
                     RowsAffected = command.ExecuteNonQuery();
                 }
                 else if (Datatype == dbtype.MySql)
