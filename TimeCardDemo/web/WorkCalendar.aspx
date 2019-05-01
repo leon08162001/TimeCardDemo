@@ -551,7 +551,7 @@
         req.send(null);
         /************************************************************************/
         //畫面效果的update
-        updateCalEvent.title = '【'+vUpdateProjectCode+'】'+ vUpdateContext;
+          updateCalEvent.title = '【' + vUpdateProjectCode + '】';
         updateCalEvent.start = new Date(vUpdateStartDate.getFullYear(), 
                                         vUpdateStartDate.getMonth(), 
                                         vUpdateStartDate.getDate(), 
@@ -563,7 +563,9 @@
                                       vUpdateEndDate.getHours(), 
                                       vUpdateEndDate.getMinutes());
                                               
-         updateCalEvent.allDay = false;                                  
+        updateCalEvent.allDay = false;
+        updateCalEvent.description = vUpdateContext.replace(/\n/g,'<br/>');
+          
         $('#calendar').fullCalendar('updateEvent', updateCalEvent);
     
           $.unblockUI(); // 跳開畫面
