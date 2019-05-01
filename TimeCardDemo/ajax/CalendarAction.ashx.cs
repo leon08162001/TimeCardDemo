@@ -82,8 +82,12 @@ namespace TimeCardDemo.ajax
                     int vUpdateCalendarId = Convert.ToInt32(context.Request["updateCalendarId"].ToString());
                     String vUpdateStartDate = context.Request["updateStartDate"].ToString();
                     String vUpdateEndDate = context.Request["updateEndDate"].ToString();
+                    String vOldStartDate = dao.GetWorkIDStartDate(vUpdateCalendarId);
+                    String vOldEndDate = dao.GetWorkIDEndDate(vUpdateCalendarId);
                     dao.UpdateCalendarDate(vUpdateCalendarId, vUpdateStartDate, vUpdateEndDate, pUserId);
                     dao.CallDailyCal(pUserId, vUpdateStartDate);
+                    dao.CallDailyCal(pUserId, vOldStartDate);
+                    dao.DeleteDailySumZero(pUserId);
                     ResponseJson = CreateResponseJsonString("updateDate", "success");
                 }
                 else if (String.Equals(command, "deleteCalendar", StringComparison.OrdinalIgnoreCase))

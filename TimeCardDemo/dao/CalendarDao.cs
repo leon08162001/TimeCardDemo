@@ -571,5 +571,47 @@ namespace TimeCardDemo.dao
                 throw ex;
             }
         }
+        public String GetWorkIDStartDate(int CalendarId)
+        {
+            String val = String.Empty;
+            String Sql = "SELECT TO_CHAR(START_DATE, 'YYYY/MM/DD') FROM RC_CALENDAR WHERE CALENDAR_ID ={0}";
+            Sql = String.Format(Sql, CalendarId);
+            try
+            {
+                DataTable DT = TCdb.RunSQL(Sql, "", GlobalVariables.DBConnectionString);
+                if (DT.Rows.Count > 0)
+                {
+                    val = DT.Rows[0][0].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                String Info = String.Concat("error：", MethodBase.GetCurrentMethod().DeclaringType.Name, "-", MethodBase.GetCurrentMethod().Name, "-", ex.Message);
+                if (log.IsErrorEnabled) log.Error(Info, ex);
+                throw ex;
+            }
+            return val;
+        }
+        public String GetWorkIDEndDate(int CalendarId)
+        {
+            String val = String.Empty;
+            String Sql = "SELECT TO_CHAR(END_DATE, 'YYYY/MM/DD') FROM RC_CALENDAR WHERE CALENDAR_ID ={0}";
+            Sql = String.Format(Sql, CalendarId);
+            try
+            {
+                DataTable DT = TCdb.RunSQL(Sql, "", GlobalVariables.DBConnectionString);
+                if (DT.Rows.Count > 0)
+                {
+                    val = DT.Rows[0][0].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                String Info = String.Concat("error：", MethodBase.GetCurrentMethod().DeclaringType.Name, "-", MethodBase.GetCurrentMethod().Name, "-", ex.Message);
+                if (log.IsErrorEnabled) log.Error(Info, ex);
+                throw ex;
+            }
+            return val;
+        }
     }
 }
