@@ -288,10 +288,9 @@
 
                 eventDrop: function (event, dayDelta, minuteDelta, allDay, revertFunc, jsEvent, ui, view) {
                     //拖曳後的新日期       
-                    if (allDay) {
+                    if (event.className[0]=="workLocation") {
                         afterDropWorkLocationUpdate(event);
                     } else {
-
                         afterDropEventUpdate(event);
                     }//if (allDay)
                 },
@@ -804,17 +803,17 @@
         var vStartDateY  = newEvent.start.year();
         var vStartDateM  = newEvent.start.month() + 1;
         var vStartDateD  = newEvent.start.date();
-        var vStartDateHH = newEvent.start.getHours();
-        var vStartDateMM = newEvent.start.getMinutes();
-        var vStartDateSS = newEvent.start.getSeconds();
+        var vStartDateHH = newEvent.start.hours();
+        var vStartDateMM = newEvent.start.minutes();
+        var vStartDateSS = newEvent.start.seconds();
         var vStartDate = vStartDateY+"/"+vStartDateM+"/"+vStartDateD+" "+vStartDateHH+":"+vStartDateMM+":"+vStartDateSS;
       
         var vEndDateY  = newEvent.end.year();
         var vEndDateM  = newEvent.end.month() + 1;
         var vEndDateD  = newEvent.end.date();
-        var vEndDateHH = newEvent.end.getHours();
-        var vEndDateMM = newEvent.end.getMinutes();
-        var vEndDateSS = newEvent.end.getSeconds();
+        var vEndDateHH = newEvent.end.hours();
+        var vEndDateMM = newEvent.end.minutes();
+        var vEndDateSS = newEvent.end.seconds();
         var vEndDate = vEndDateY+"/"+vEndDateM+"/"+vEndDateD+" "+vEndDateHH+":"+vEndDateMM+":"+vEndDateSS;
         
         
