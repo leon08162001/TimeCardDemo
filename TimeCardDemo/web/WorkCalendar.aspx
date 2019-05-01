@@ -4,7 +4,7 @@
 <%@ Import Namespace="TimeCardDemo.common"%>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
-  <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/css/fullcalendar.css") %>'/>
+  <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/css/fullcalendar.min.css") %>'/>
   <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/css/fullcalendar.print.min.css") %>' media="print"/>
   <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/css/jquery-ui.css") %>'/>
   <link rel="stylesheet" type="text/css" href='<%= ResolveUrl("~/css/jquery-ui-timepicker-addon.css") %>'/>
