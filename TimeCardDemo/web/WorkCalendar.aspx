@@ -956,8 +956,9 @@
                 //在畫面上建立日期事件
                 calendar.fullCalendar('renderEvent',
                     { 
-                               id: vCalendarId,
-                            title: '【'+vNewProjectCode+'】'+vNewContext,
+                            id: vCalendarId,
+                            title: '【' + vNewProjectCode + '】',
+                            description: vNewContext.replace(/\n/g,'<br/>'),
                             start: new Date(vNewStartDate.getFullYear(), 
                                             vNewStartDate.getMonth(), 
                                             vNewStartDate.getDate(), 
