@@ -76,20 +76,43 @@ namespace TimeCardDemo.web
 
         private void LoadDefaultData(String pUserId)
         {
-            vCustomerTagLovList = CalendarDao.QueryLocationLov();
-            vProjectLovList = CalendarDao.QueryProjectLov(pUserId);
-            vJobTypeCodeLovList = CalendarDao.QueryJobTypeCodeLov();
-            vUserLovList = CalendarDao.QueryUser(loginUserId);
-            if (vProjectLovList != null && vProjectLovList.Count > 0)
+            //vCustomerTagLovList = command.Value.Equals("updateCalendarDate") ? Session["CustomerTagLovList"] as List<CustomerLovVo> : CalendarDao.QueryLocationLov();
+            //vProjectLovList = command.Value.Equals("updateCalendarDate") ? Session["ProjectLovList"] as List<ProjectLovVo> : CalendarDao.QueryProjectLov(pUserId);
+            //vJobTypeCodeLovList = command.Value.Equals("updateCalendarDate") ? Session["JobTypeCodeLovList"] as List<String> : CalendarDao.QueryJobTypeCodeLov();
+            //vUserLovList = command.Value.Equals("updateCalendarDate") ? Session["UserLovList"] as List<String> : CalendarDao.QueryUser(loginUserId);
+            if(command.Value.Equals(""))
             {
-                vModuleLovList = CalendarDao.QueryModuleLov(vProjectLovList[0].ProjectId);
-            }
-            if (vProjectLovList != null && vModuleLovList != null)
-            {
-                if (vProjectLovList.Count > 0 && vModuleLovList.Count > 0)
+                vCustomerTagLovList = CalendarDao.QueryLocationLov();
+                vProjectLovList = CalendarDao.QueryProjectLov(pUserId);
+                vJobTypeCodeLovList = CalendarDao.QueryJobTypeCodeLov();
+                vUserLovList = CalendarDao.QueryUser(loginUserId);
+                Session["CustomerTagLovList"] = vCustomerTagLovList;
+                Session["ProjectLovList"] = vProjectLovList;
+                Session["JobTypeCodeLovList"] = vJobTypeCodeLovList;
+                Session["UserLovList"] = vUserLovList;
+                if (vProjectLovList != null && vProjectLovList.Count > 0)
                 {
-                    vJobLovList = CalendarDao.QueryJobLov(vProjectLovList[0].ProjectId, vModuleLovList[0].ModuleCode);
+                    vModuleLovList = CalendarDao.QueryModuleLov(vProjectLovList[0].ProjectId);
+                    Session["ModuleLovList"] = vModuleLovList;
                 }
+                if (vProjectLovList != null && vModuleLovList != null)
+                {
+                    if (vProjectLovList.Count > 0 && vModuleLovList.Count > 0)
+                    {
+                        vJobLovList = CalendarDao.QueryJobLov(vProjectLovList[0].ProjectId, vModuleLovList[0].ModuleCode);
+                        Session["JobLovList"] = vJobLovList;
+                    }
+                }
+            }
+            else
+            {
+                vCustomerTagLovList = Session["CustomerTagLovList"] as List<CustomerLovVo>;
+                vProjectLovList = Session["ProjectLovList"] as List<ProjectLovVo>;
+                vJobTypeCodeLovList = Session["JobTypeCodeLovList"] as List<String>;
+                vUserLovList = Session["UserLovList"] as List<String>;
+                vModuleLovList = Session["ModuleLovList"] as List<ModuleLovVo>;
+                vJobLovList = Session["JobLovList"] as List<JobLovVo>;
+                command.Value = "";
             }
 
             vCalendarList = CalendarDao.QueryCalendar(pUserId);

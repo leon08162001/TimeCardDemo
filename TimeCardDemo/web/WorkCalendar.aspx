@@ -491,7 +491,7 @@
             
           $.unblockUI();// 跳開畫面
           try {
-              document.getElementById("command").value = "";
+              document.getElementById("command").value = "insertCalendar";
               document.forms[0].submit();
               //document.getElementById("calendarForm").submit();
               //document.calendarForm.command.value = "";
@@ -569,7 +569,7 @@
     
           $.unblockUI(); // 跳開畫面
           try {
-                document.getElementById("command").value = "";
+                document.getElementById("command").value = "updateCalendar";
                 document.forms[0].submit();
                 //document.getElementById("calendarForm").submit();
                 //document.calendarForm.command.value = "";
@@ -637,7 +637,7 @@
             
             $.unblockUI(); // 跳開畫面
             try {
-                document.getElementById("command").value = "";
+                document.getElementById("command").value = "deleteCalendar";
                 document.forms[0].submit();
                 //document.getElementById("calendarForm").submit();
                 //document.calendarForm.command.value = "";
@@ -765,7 +765,12 @@
         req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
         req.send(null);
         try {
-            document.getElementById("command").value = "";
+            if (deleteEvent.className == "workLocation") {
+                document.getElementById("command").value = "deleteWorkLocation";
+            }
+            else if (deleteEvent.className == "timeSheet") {
+                document.getElementById("command").value = "deleteCalendar";
+            }
             document.forms[0].submit();
             //document.getElementById("calendarForm").submit();
             //document.calendarForm.command.value = "";
@@ -830,7 +835,7 @@
         req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
         req.send(null);
         try {
-            document.getElementById("command").value = "";
+            document.getElementById("command").value = "updateCalendarDate";
             document.forms[0].submit();
             //document.getElementById("calendarForm").submit();
             //document.calendarForm.command.value = "";
