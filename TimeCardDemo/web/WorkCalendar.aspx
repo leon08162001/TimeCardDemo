@@ -485,21 +485,19 @@
                req = new ActiveXObject("Microsoft.XMLHTTP");
             }
             
-            req.open("GET", url, true);        //用get的方式導到url
-            req.onreadystatechange = insertCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
-            req.send(null);
+            req.open("POST", url, true);        //用get的方式導到url
+            //req.onreadystatechange = insertCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+            req.onreadystatechange = insertCallbackNew;
+          req.send(null);
             
           $.unblockUI();// 跳開畫面
-          try {
-              document.getElementById("command").value = "insertCalendar";
-              document.forms[0].submit();
-              //document.getElementById("calendarForm").submit();
-              //document.calendarForm.command.value = "";
-              //document.calendarForm.submit();
-          }
-          catch (e) {
-              var error;
-          }
+          //try {
+          //    document.getElementById("command").value = "insertCalendar";
+          //    document.forms[0].submit();
+          //}
+          //catch (e) {
+          //    var error;
+          //}
      }
         
         
@@ -545,8 +543,9 @@
            req = new ActiveXObject("Microsoft.XMLHTTP");
         }
         
-        req.open("GET", url, true);        //用get的方式導到url
-        req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+        req.open("POST", url, true);        //用get的方式導到url
+        //req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+        req.onreadystatechange = updateCallbackNew;
         req.send(null);
         /************************************************************************/
         //畫面效果的update
@@ -567,17 +566,14 @@
           
         $('#calendar').fullCalendar('updateEvent', updateCalEvent);
     
-          $.unblockUI(); // 跳開畫面
-          try {
-                document.getElementById("command").value = "updateCalendar";
-                document.forms[0].submit();
-                //document.getElementById("calendarForm").submit();
-                //document.calendarForm.command.value = "";
-                //document.calendarForm.submit();
-          }
-          catch (e) {
-              var error;
-        }
+        $.unblockUI(); // 跳開畫面
+        //  try {
+        //        document.getElementById("command").value = "updateCalendar";
+        //        document.forms[0].submit();
+        //  }
+        //  catch (e) {
+        //      var error;
+        //}
       });//$("updateEventSave").click(function()
       
       //add by Ivan @2015/12/17
@@ -626,8 +622,9 @@
                req = new ActiveXObject("Microsoft.XMLHTTP");
             }
             
-            req.open("GET", url, true);        //用get的方式導到url
-            req.onreadystatechange = deleteCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+            req.open("POST", url, true);        //用get的方式導到url
+            //req.onreadystatechange = deleteCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+            req.onreadystatechange = deleteCallbackNew;
             req.send(null);
             /************************************************************************/
             //畫面效果的remove
@@ -636,16 +633,13 @@
             $('#calendar').fullCalendar('removeEvents', vDeleteCalendarId);
             
             $.unblockUI(); // 跳開畫面
-            try {
-                document.getElementById("command").value = "deleteCalendar";
-                document.forms[0].submit();
-                //document.getElementById("calendarForm").submit();
-                //document.calendarForm.command.value = "";
-                //document.calendarForm.submit();
-            }
-            catch (e) {
-                var error;
-            }
+            //try {
+            //    document.getElementById("command").value = "deleteCalendar";
+            //    document.forms[0].submit();
+            //}
+            //catch (e) {
+            //    var error;
+            //}
         }//if (confirm('是否確定刪除?'))
       }); //$("#newEventCancel").click(function()
         
@@ -761,24 +755,22 @@
            req = new ActiveXObject("Microsoft.XMLHTTP");
         }
         
-        req.open("GET", url, true);        //用get的方式導到url
-        req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+        req.open("POST", url, true);        //用get的方式導到url
+        //req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+        req.onreadystatechange = updateCallbackNew;
         req.send(null);
-        try {
-            if (deleteEvent.className == "workLocation") {
-                document.getElementById("command").value = "deleteWorkLocation";
-            }
-            else if (deleteEvent.className == "timeSheet") {
-                document.getElementById("command").value = "deleteCalendar";
-            }
-            document.forms[0].submit();
-            //document.getElementById("calendarForm").submit();
-            //document.calendarForm.command.value = "";
-            //document.calendarForm.submit();
-        }
-        catch (e) {
-            var error;
-        }
+        //try {
+        //    if (deleteEvent.className == "workLocation") {
+        //        document.getElementById("command").value = "deleteWorkLocation";
+        //    }
+        //    else if (deleteEvent.className == "timeSheet") {
+        //        document.getElementById("command").value = "deleteCalendar";
+        //    }
+        //    document.forms[0].submit();
+        //}
+        //catch (e) {
+        //    var error;
+        //}
     
     }//function rightMouseDelete(deleteEvent)
    
@@ -831,19 +823,17 @@
            req = new ActiveXObject("Microsoft.XMLHTTP");
         }
         
-        req.open("GET", url, true);        //用get的方式導到url
-        req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+        //req.open("GET", url, true);        //用get的方式導到url
+        req.open("POST", url, true);
+        req.onreadystatechange = updateCallbackNew; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
         req.send(null);
-        try {
-            document.getElementById("command").value = "updateCalendarDate";
-            document.forms[0].submit();
-            //document.getElementById("calendarForm").submit();
-            //document.calendarForm.command.value = "";
-            //document.calendarForm.submit();
-        }
-        catch (e) {
-            var error;
-        }
+        //try {
+        //    document.getElementById("command").value = "updateCalendarDate";
+        //    document.forms[0].submit();
+        //}
+        //catch (e) {
+        //    var error;
+        //}
         
     }//function afterDropEventUpdate
 
@@ -949,9 +939,6 @@
               if (!vCalendarId) {
                   document.getElementById("command").value = "";
                   document.forms[0].submit();
-                //document.getElementById("calendarForm").submit();
-                //document.calendarForm.command.value="";
-                //document.calendarForm.submit();
             }else if (vCalendarId == "error"){
                 alert("Insert Calendar Error!!");
              }else{
@@ -989,7 +976,84 @@
             }
        } //if (req.readyState==4)
        
-    }//function insertCallback()
+        }//function insertCallback()
+
+    function insertCallbackNew(){
+       var vNewProjectId = "";
+       var vNewProjectCode = "";  //抓取被畫面選定的那筆
+       var vNewModuleCode = "";
+       var vNewJob = "";
+       var vNewContext = "";
+       var vNewStartDate = "";
+       var vNewEndDate = "";
+        
+    
+       if (req.readyState==4){ 
+          if(req.status == 200){ 
+             
+             var vResponseText = req.responseText;
+             var vCalendarId = vResponseText.split("#")[1];
+             
+             
+             vNewProjectId = $('#newProject').val();
+             vNewProjectCode = $('#newProject option:selected').text().split(" - ", 1);  //抓取被畫面選定的那筆
+             vNewModuleCode = $('#newModule option:selected').text();
+             vNewJob = $('#newJob option:selected').text(); 
+             vNewContext = $('#newEventContext').val();
+             vNewStartDate = new Date($('#newStartDate').val());
+             vNewEndDate = new Date($('#newEndDate').val());
+             
+              if (!vCalendarId) {
+                  document.getElementById("command").value = "";
+                  document.forms[0].submit();
+            }else if (vCalendarId == "error"){
+                alert("Insert Calendar Error!!");
+             }else{
+                //success
+                $("#newCalendarId").val(vCalendarId);
+                
+                //在畫面上建立日期事件
+                //calendar.fullCalendar('renderEvent',
+                //    { 
+                //            id: vCalendarId,
+                //            title: '【' + vNewProjectCode + '】',
+                //            description: vNewContext.replace(/\n/g,'<br/>'),
+                //            start: new Date(vNewStartDate.getFullYear(), 
+                //                            vNewStartDate.getMonth(), 
+                //                            vNewStartDate.getDate(), 
+                //                            vNewStartDate.getHours(), 
+                //                            vNewStartDate.getMinutes()),
+                              
+                //              end: new Date(vNewEndDate.getFullYear(), 
+                //                            vNewEndDate.getMonth(), 
+                //                            vNewEndDate.getDate(), 
+                //                            vNewEndDate.getHours(), 
+                //                            vNewEndDate.getMinutes()),
+                //            allDay: false,
+                //            className: 'timeSheet'
+                //    },
+                //    true // make the event "stick"
+                //  ); // calendar.fullCalendar('renderEvent',
+
+                  try {
+                      var newEvents = JSON.parse(req.responseText);
+                      $('#calendar').fullCalendar('removeEvents');
+                      $('#calendar').fullCalendar('addEventSource', newEvents);
+                      $('#calendar').fullCalendar('refetchEvents')
+                  }
+                  catch (e) {
+                      alert(e.message);
+                  }
+           
+             }//if (vCalendarId == "error")
+             
+           } //if(req.status == 200)
+           else if (req.status == 440) {
+                window.location.replace("../login.aspx");
+            }
+       } //if (req.readyState==4)
+       
+    }
     
     function updateCallback(){
         if (req.readyState==4){ 
@@ -1013,7 +1077,34 @@
             }
        }
        
-    }//function updateCallback()
+       }//function updateCallback()
+
+        function updateCallbackNew() {
+            if (req.readyState == 4) {
+                if (req.status == 200) {
+                    var vResponseText = req.responseText;
+                    var vStatus = vResponseText.split("#")[1];
+                    var vCommand = vResponseText.split("#")[0];
+                    if (vStatus == "error") {
+                        alert("Update Error!!");
+                    }
+                    else {
+                        try {
+                            var newEvents = JSON.parse(req.responseText);
+                            $('#calendar').fullCalendar('removeEvents');
+                            $('#calendar').fullCalendar( 'addEventSource', newEvents);
+                            $('#calendar').fullCalendar( 'refetchEvents' )
+                        }
+                        catch (e) {
+                            alert(e.message);
+                        }
+                    }
+                }
+                else if (req.status == 440) {
+                    window.location.replace("../login.aspx");
+                }
+            }
+        }
     
     function updateEditCallback(){
         
@@ -1026,9 +1117,6 @@
                 if (!vAjaxParamVal) {
                     document.getElementById("command").value = "";
                     document.forms[0].submit();
-                    //document.getElementById("calendarForm").submit();
-                    //document.calendarForm.command.value="";
-                    //document.calendarForm.submit();
                 } else if (vAjaxParamVal == "error") {
                     alert("Update Edit Error!!");
                 } else {
@@ -1136,6 +1224,34 @@
        } //if (req.readyState==4)
        
     }//function deleteCallback()
+
+    function deleteCallbackNew() {
+            if (req.readyState == 4) {
+                if (req.status == 200) {
+
+                    var vResponseText = req.responseText;
+                    var vStatus = vResponseText.split("#")[1];
+
+                    if (vStatus == "error") {
+                        alert("Delete Error!!");
+                    }
+                    else {
+                        try {
+                            var newEvents = JSON.parse(req.responseText);
+                            $('#calendar').fullCalendar('removeEvents');
+                            $('#calendar').fullCalendar('addEventSource', newEvents);
+                            $('#calendar').fullCalendar('refetchEvents')
+                        }
+                        catch (e) {
+                            alert(e.message);
+                        }
+                    }  
+                } //if(req.status == 200)
+                else if (req.status == 440) {
+                    window.location.replace("../login.aspx");
+                }
+            } //if (req.readyState==4) 
+        }
     
     function callbackLov(){   
        
@@ -1245,9 +1361,6 @@
         $("#tmpUserId").val($("#userIdLov").val());
         document.getElementById("command").value = "changeCalendar";
         document.forms[0].submit();
-        //document.getElementById("calendarForm").submit();
-        //document.calendarForm.command.value = "changeCalendar";         
-        //document.calendarForm.submit();
     }//function doChangeCalendar()
     
     

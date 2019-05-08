@@ -235,6 +235,7 @@
     </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="CalendarEvent.cs" />
     <Compile Include="common\GlobalVariables.cs" />
     <Compile Include="dao\CalendarDao.cs" />
     <Compile Include="dao\ChangePwdDao.cs" />

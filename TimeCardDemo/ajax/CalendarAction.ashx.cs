@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Web;
@@ -39,7 +40,8 @@ namespace TimeCardDemo.ajax
                     dao.InsertCalendar(vCalendarId, vNewProjectId, vNewModuleCode, vNewJob, vNewJobTypeCode,
                                        vNewEventContext, vNewStartDate, vNewEndDate, pUserId);
                     dao.CallDailyCal(pUserId, vNewStartDate);
-                    ResponseJson = CreateResponseJsonString("vCalendarId", vCalendarId.ToString());
+                    ResponseJson = GetCalendarJson(context, pUserId, true);
+                    //ResponseJson = CreateResponseJsonString("vCalendarId", vCalendarId.ToString());
                 }
                 else if (String.Equals(command, "insertWorkLocation", StringComparison.OrdinalIgnoreCase))
                 {
@@ -67,7 +69,8 @@ namespace TimeCardDemo.ajax
                     dao.InsertCalendar(vCalendarId, vUpdateProjectId, vUpdateModule, vUpdateJob, vUpdateJobTypeCode,
                                        vUpdateEventContext, vUpdateStartDate, vUpdateEndDate, pUserId);
                     dao.CallDailyCal(pUserId, vUpdateStartDate);
-                    ResponseJson = CreateResponseJsonString("update", "success");
+                    ResponseJson = GetCalendarJson(context, pUserId, true);
+                    //ResponseJson = CreateResponseJsonString("update", "success");
                 }
                 else if (String.Equals(command, "updateWorkLocation", StringComparison.OrdinalIgnoreCase))
                 {
@@ -88,7 +91,8 @@ namespace TimeCardDemo.ajax
                     dao.CallDailyCal(pUserId, vUpdateStartDate);
                     dao.CallDailyCal(pUserId, vOldStartDate);
                     dao.DeleteDailySumZero(pUserId);
-                    ResponseJson = CreateResponseJsonString("updateDate", "success");
+                    ResponseJson = GetCalendarJson(context, pUserId, true);
+                   //ResponseJson = CreateResponseJsonString("updateDate", "success");
                 }
                 else if (String.Equals(command, "deleteCalendar", StringComparison.OrdinalIgnoreCase))
                 {
@@ -96,13 +100,15 @@ namespace TimeCardDemo.ajax
                     dao.CallDeleteDailyCal(vDeleteCalendarId);
                     dao.DeleteCalendar(vDeleteCalendarId);
                     dao.DeleteDailySumZero(pUserId);
-                    ResponseJson = CreateResponseJsonString("delete", "success");
+                    ResponseJson = GetCalendarJson(context, pUserId, true);
+                    //ResponseJson = CreateResponseJsonString("delete", "success");
                 }
                 else if (String.Equals(command, "deleteWorkLocation", StringComparison.OrdinalIgnoreCase))
                 {
                     String workLocationId = context.Request["workLocationId"].ToString();
                     dao.DeleteWorkLocation(Convert.ToInt32(workLocationId));
-                    ResponseJson = CreateResponseJsonString("deleteWorkLocation", "success");
+                    ResponseJson = GetCalendarJson(context, pUserId, true);
+                    //ResponseJson = CreateResponseJsonString("deleteWorkLocation", "success");
                 }
                 else if (String.Equals(command, "getWorkLocationTheSameFlag", StringComparison.OrdinalIgnoreCase))
                 {
@@ -243,6 +249,147 @@ namespace TimeCardDemo.ajax
                 StringArr += s + ", ";
             }
             return QueryStatus + "#" + StringArr;
+        }
+        private String GetCalendarJson(HttpContext context, String pUserId, bool vEditable)
+        {
+            string strJson = String.Empty;
+            try
+            {
+                List<CalendarEvent> CalendarEvents = new List<CalendarEvent>();
+                List<CalendarVo> CalendarList = dao.QueryCalendar(pUserId);
+                List<WorkLocationVo> WorkLocationList = dao.QueryWorkLocation(pUserId);
+                List<CalendarVo> SumList = dao.QueryDailySum(pUserId);
+                //SUM LIST
+                if (SumList != null)
+                {
+                    for (int i = 0; i < SumList.Count; i++)
+                    {
+                        CalendarVo sumVo = new CalendarVo();
+                        sumVo = (CalendarVo)SumList[i];
+                        DateTime vStartDate = DateTime.ParseExact(sumVo.SumActualDate, "yyyy/M/d tt hh:mm:ss", new CultureInfo("zh-TW", true));
+                        DateTime calStartDate = vStartDate;
+                        if ((i < SumList.Count - 1) || (SumList.Count > 0))
+                        {
+                            CalendarEvent ce = new CalendarEvent();
+                            ce.id = "w" + sumVo.SumMessage;
+                            ce.title = sumVo.SumMessage;
+                            ce.start = calStartDate.ToString("yyyy-MM-dd");
+                            ce.allDay = true;
+                            ce.editable = false;
+                            ce.startEditable = false;
+                            ce.durationEditable = false;
+                            ce.className = "dailySum";
+                            ce.color = "#FF0000";
+                            CalendarEvents.Add(ce);
+                        }
+                        else
+                        {
+                            CalendarEvent ce = new CalendarEvent();
+                            ce.id = "w" + sumVo.SumMessage;
+                            ce.title = sumVo.SumMessage;
+                            ce.start = calStartDate.ToString("yyyy-MM-dd");
+                            ce.allDay = true;
+                            ce.editable = false;
+                            ce.startEditable = false;
+                            ce.durationEditable = false;
+                            ce.className = "dailySum";
+                            ce.color = "#FF0000";
+                            CalendarEvents.Add(ce);
+                        }
+                    }
+                }
+                //Work Location original event
+                if (WorkLocationList != null)
+                {
+                    for (int i = 0; i < WorkLocationList.Count; i++)
+                    {
+                        WorkLocationVo vWorkLocationVo = new WorkLocationVo();
+                        vWorkLocationVo = (WorkLocationVo)WorkLocationList[i];
+                        DateTime vStartDate = DateTime.ParseExact(vWorkLocationVo.WorkLocationStartDate, "yyyy/M/d tt hh:mm:ss", new CultureInfo("zh-TW", true));
+                        DateTime calStartDate = vStartDate;
+                        if ((i < WorkLocationList.Count - 1) || (CalendarList.Count > 0))
+                        {
+                            CalendarEvent ce = new CalendarEvent();
+                            ce.id = "w" + vWorkLocationVo.WorkLocationId.ToString();
+                            ce.title = vWorkLocationVo.WorkLocation;
+                            ce.start = calStartDate.ToString("yyyy-MM-dd");
+                            ce.allDay = true;
+                            ce.editable = vEditable;
+                            ce.startEditable = vEditable;
+                            ce.durationEditable = vEditable;
+                            ce.className = "workLocation";
+                            ce.color = "#3366CC";
+                            CalendarEvents.Add(ce);
+                        }
+                        else
+                        {
+                            CalendarEvent ce = new CalendarEvent();
+                            ce.id = "w" + vWorkLocationVo.WorkLocationId.ToString();
+                            ce.title = vWorkLocationVo.WorkLocation;
+                            ce.start = calStartDate.ToString("yyyy-MM-dd");
+                            ce.allDay = true;
+                            ce.editable = vEditable;
+                            ce.startEditable = vEditable;
+                            ce.durationEditable = vEditable;
+                            ce.className = "workLocation";
+                            ce.color = "#3366CC";
+                            CalendarEvents.Add(ce);
+                        }
+                    }
+                }
+                //Calendar original event
+                if (CalendarList != null)
+                {
+                    for (int i = 0; i < CalendarList.Count; i++)
+                    {
+                        CalendarVo vCalendarVo = new CalendarVo();
+                        vCalendarVo = (CalendarVo)CalendarList[i];
+                        DateTime vStartDate = DateTime.ParseExact(vCalendarVo.StartDate, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                        DateTime vEndDate = DateTime.ParseExact(vCalendarVo.EndDate, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                        DateTime calStartDate = vStartDate;
+                        DateTime calEndDate = vEndDate;
+                        if (i < CalendarList.Count - 1)
+                        {
+                            CalendarEvent ce = new CalendarEvent();
+                            ce.id = vCalendarVo.CalendarId.ToString();
+                            ce.title = "【" + vCalendarVo.Project + "】";
+                            ce.description = HttpContext.Current.Server.UrlDecode(vCalendarVo.EventContext);
+                            ce.start = calStartDate.ToString("yyyy-MM-dd HH:mm");
+                            ce.end = calEndDate.ToString("yyyy-MM-dd HH:mm");
+                            ce.allDay = false;
+                            ce.editable = vEditable;
+                            ce.startEditable = vEditable;
+                            ce.durationEditable = vEditable;
+                            ce.className = "timeSheet";
+                            CalendarEvents.Add(ce);
+
+                        }
+                        else
+                        {
+                            CalendarEvent ce = new CalendarEvent();
+                            ce.id = vCalendarVo.CalendarId.ToString();
+                            ce.title = "【" + vCalendarVo.Project + "】";
+                            ce.description = HttpContext.Current.Server.UrlDecode(vCalendarVo.EventContext);
+                            ce.start = calStartDate.ToString("yyyy-MM-dd HH:mm");
+                            ce.end = calEndDate.ToString("yyyy-MM-dd HH:mm");
+                            ce.allDay = false;
+                            ce.editable = vEditable;
+                            ce.startEditable = vEditable;
+                            ce.durationEditable = vEditable;
+                            ce.className = "timeSheet";
+                            CalendarEvents.Add(ce);
+                        }
+                    }
+                }
+                strJson = Newtonsoft.Json.JsonConvert.SerializeObject(CalendarEvents);
+            }
+            catch (Exception ex)
+            {
+                String Info = String.Concat("error：", MethodBase.GetCurrentMethod().DeclaringType.Name, "-", MethodBase.GetCurrentMethod().Name, "-", ex.Message);
+                if (log.IsErrorEnabled) log.Error(Info, ex);
+                strJson = CreateResponseJsonString(context.Request["command"].ToString(), "error");
+            }
+            return strJson;
         }
     }
 }
