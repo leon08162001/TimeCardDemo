@@ -299,7 +299,8 @@
                         element.find('.fc-title').append("<br/>" + event.description);
                         element.qtip({
                                         content: event.description,
-                                        position:{
+                                        hide: {when: {event:'mouseout mouseleave unfocus'}, fixed: true, delay: 100},
+                                        position: {
                                                     my: 'top left', //my:是指三角的位置 at:是在提示在组件的相对位置（top 上 bottom下  ）（ left左 right右center中）两组配合使用
                                                     at: 'bottom left',
                                                  }
