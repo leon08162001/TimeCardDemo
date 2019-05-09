@@ -26,7 +26,8 @@ namespace TimeCardDemo
         {
             var url = HttpContext.Current.Request.Url.OriginalString;
             var extension = Path.GetExtension(url);
-            if (extension.IndexOf(".ashx") != -1 && HttpContext.Current.Session.Contents.Count == 0)
+            if (Path.GetExtension(extension).IndexOf(".ashx") != -1 && HttpContext.Current.Session.Contents.Count == 0 
+                || url.IndexOf("returnurl", StringComparison.InvariantCultureIgnoreCase) != -1 && url.IndexOf(".ashx", StringComparison.InvariantCultureIgnoreCase) != -1)
             {
                 HttpContext.Current.Response.StatusCode = 440;
                 HttpContext.Current.Response.TrySkipIisCustomErrors = true;
