@@ -54,6 +54,7 @@
     %>
     <!-- C# Code End -->
     <script type='text/javascript'>
+        var url = "../ajax/CalendarAction.ashx";
         var vDeleteEventId = "";
         var currentMousePos = {
             x: -1,
@@ -478,9 +479,9 @@
 
 
             //ajax
-            var url = "../ajax/CalendarAction.ashx?command=insertCalendar&newProject=" + vNewProjectId + "&newJob=" + vNewJob
-                + "&newJobTypeCode=" + vNewJobTypeCode + "&newModuleCode=" + encodeURIComponent(vNewModuleCode) + "&newEventContext="
-                + encodeURIComponent(vNewContext) + "&newStartDate=" + $('#newStartDate').val() + "&newEndDate=" + $('#newEndDate').val();
+            var params = "command=insertCalendar&newProject=" + vNewProjectId + "&newJob=" + vNewJob
+                         + "&newJobTypeCode=" + vNewJobTypeCode + "&newModuleCode=" + encodeURIComponent(vNewModuleCode) + "&newEventContext="
+                         + encodeURIComponent(vNewContext) + "&newStartDate=" + $('#newStartDate').val() + "&newEndDate=" + $('#newEndDate').val();
 
             if (window.XMLHttpRequest) {
                 req = new XMLHttpRequest();
@@ -489,9 +490,9 @@
             }
 
             req.open("POST", url, true);        //用get的方式導到url
-            //req.onreadystatechange = insertCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+            req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
             req.onreadystatechange = insertCallbackNew;
-            req.send(null);
+            req.send(params);
 
             $.unblockUI();// 跳開畫面
             //try {
@@ -538,7 +539,7 @@
             }
 
             //ajax
-            var url = "../ajax/CalendarAction.ashx?command=updateCalendar&updateCalendarId=" + vUpdateCalendarId + "&updateProject=" + vUpdateProjectId + "&updateModule=" + vUpdateModule + "&updateJob=" + vUpdateJob + "&updateJobTypeCode=" + vUpdateJobTypeCode + "&updateEventContext=" + encodeURIComponent(vUpdateContext) + "&updateStartDate=" + $('#updateStartDate').val() + "&updateEndDate=" + $('#updateEndDate').val();
+            var params = "command=updateCalendar&updateCalendarId=" + vUpdateCalendarId + "&updateProject=" + vUpdateProjectId + "&updateModule=" + vUpdateModule + "&updateJob=" + vUpdateJob + "&updateJobTypeCode=" + vUpdateJobTypeCode + "&updateEventContext=" + encodeURIComponent(vUpdateContext) + "&updateStartDate=" + $('#updateStartDate').val() + "&updateEndDate=" + $('#updateEndDate').val();
 
             if (window.XMLHttpRequest) {
                 req = new XMLHttpRequest();
@@ -547,9 +548,9 @@
             }
 
             req.open("POST", url, true);        //用get的方式導到url
-            //req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+            req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
             req.onreadystatechange = updateCallbackNew;
-            req.send(null);
+            req.send(params);
             /************************************************************************/
             //畫面效果的update
             updateCalEvent.title = '【' + vUpdateProjectCode + '】';
@@ -617,7 +618,7 @@
             if (confirm('是否確定刪除?')) {
                 var vDeleteCalendarId = $('#updateCalendarId').val();
                 //ajax
-                var url = "../ajax/CalendarAction.ashx?command=deleteCalendar&deleteCalendarId=" + vDeleteCalendarId;
+                var params = "command=deleteCalendar&deleteCalendarId=" + vDeleteCalendarId;
 
                 if (window.XMLHttpRequest) {
                     req = new XMLHttpRequest();
@@ -626,9 +627,9 @@
                 }
 
                 req.open("POST", url, true);        //用get的方式導到url
-                //req.onreadystatechange = deleteCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
                 req.onreadystatechange = deleteCallbackNew;
-                req.send(null);
+                req.send(params);
                 /************************************************************************/
                 //畫面效果的remove
                 var vDeleteCalendarId = $('#updateCalendarId').val();
@@ -734,16 +735,16 @@
 
         function rightMouseDelete(deleteEvent) {
 
-            var url = "";
+            var params = "";
             //var vDeleteEventId = "";
 
             if (deleteEvent.className == "workLocation") {
                 vDeleteEventId = deleteEvent.id.substring(1, deleteEvent.id.length);
-                url = "../ajax/CalendarAction.ashx?command=deleteWorkLocation&workLocationId=" + vDeleteEventId;
+                params = "command=deleteWorkLocation&workLocationId=" + vDeleteEventId;
             } else if (deleteEvent.className == "timeSheet") {
                 //timesheet
                 vDeleteEventId = deleteEvent.id;
-                url = "../ajax/CalendarAction.ashx?command=deleteCalendar&deleteCalendarId=" + vDeleteEventId;
+                params = "command=deleteCalendar&deleteCalendarId=" + vDeleteEventId;
             }
             else if (deleteEvent.className == "dailySum") {
                 alert("工時無法直接刪除");
@@ -759,9 +760,9 @@
             }
 
             req.open("POST", url, true);        //用get的方式導到url
-            //req.onreadystatechange = updateCallback; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
+            req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
             req.onreadystatechange = updateCallbackNew;
-            req.send(null);
+            req.send(params);
             //try {
             //    if (deleteEvent.className == "workLocation") {
             //        document.getElementById("command").value = "deleteWorkLocation";
@@ -818,7 +819,7 @@
 
 
             //ajax
-            var url = "../ajax/CalendarAction.ashx?command=updateCalendarDate&updateCalendarId=" + newEvent.id + "&updateStartDate=" + vStartDate + "&updateEndDate=" + vEndDate;
+            var params = "command=updateCalendarDate&updateCalendarId=" + newEvent.id + "&updateStartDate=" + vStartDate + "&updateEndDate=" + vEndDate;
 
             if (window.XMLHttpRequest) {
                 req = new XMLHttpRequest();
@@ -826,10 +827,10 @@
                 req = new ActiveXObject("Microsoft.XMLHTTP");
             }
 
-            //req.open("GET", url, true);        //用get的方式導到url
             req.open("POST", url, true);
+            req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
             req.onreadystatechange = updateCallbackNew; //當發生onreadystatechange事件時，就執行callback function，來取得WEB伺服器傳回的結果
-            req.send(null);
+            req.send(params);
             //try {
             //    document.getElementById("command").value = "updateCalendarDate";
             //    document.forms[0].submit();

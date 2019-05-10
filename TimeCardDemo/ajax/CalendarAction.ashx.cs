@@ -22,7 +22,7 @@ namespace TimeCardDemo.ajax
         public void ProcessRequest(HttpContext context)
         {
             String ResponseJson = String.Empty;
-            String pUserId = context.Session["userId"]==null ? "" : context.Session["userId"].ToString();
+            String pUserId = context.Session["userId"] == null ? "" : context.Session["userId"].ToString();
             context.Response.ContentType = "text/plain";
             String command = context.Request["command"].ToString();
             try
