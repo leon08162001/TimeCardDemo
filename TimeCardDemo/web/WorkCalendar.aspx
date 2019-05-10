@@ -194,7 +194,7 @@
                         message: $('#newEventBlock'),
                         css: { //設定message的大小
                             width: '600px',
-                            height: '350px',
+                            height: '380px',
                             left: ($(window).width() - 500) / 2 + 'px',
                             top: ($(window).height() - 300) / 2 + 'px',
                             border: 'none'
@@ -2021,7 +2021,7 @@
                 <td class="tdInput">
                     <textarea cols="30%" rows="8%" id="newEventContext" name="newEventContext"></textarea></td>
                 <td class="tdInput">
-                    <textarea cols="12%" readonly="true" rows="8%" id="newEventContext2" name="newEventContext2"></textarea></td>
+                    <textarea cols="11%" readonly="true" rows="8%" id="newEventContext2" name="newEventContext2"></textarea></td>
             </tr>
             <tr>
                 <td class="tdLable">
@@ -2109,7 +2109,7 @@
                 <td class="tdInput">
                     <textarea cols="30%" rows="8%" id="updateEventContext" name="updateEventContext"></textarea></td>
                 <td class="tdInput">
-                    <textarea cols="12%" readonly="true" rows="8%" id="updateEventContext2" name="updateEventContext2"></textarea></td>
+                    <textarea cols="11%" readonly="true" rows="8%" id="updateEventContext2" name="updateEventContext2"></textarea></td>
             </tr>
 
             <tr>
