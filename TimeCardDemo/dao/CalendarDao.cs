@@ -154,7 +154,7 @@ namespace TimeCardDemo.dao
                          "EVENT_CONTEXT,START_DATE,END_DATE,USER_ID,CREATION_DATE,CREATED_BY,UPDATE_DATE,UPDATED_BY)" +
                          "VALUES ({0},{1},'{2}','{3}','{4}','{5}',TO_DATE('{6}', 'YYYY/MM/DD HH24:MI:SS')," +
                          "TO_DATE('{7}', 'YYYY/MM/DD HH24:MI:SS'),'{8}',SYSDATE,'{8}',SYSDATE,'{8}')";
-            Sql = String.Format(Sql, pCalendarId, pProjectId, pModuleCode, pJob, pJobTypeCode, pContext, pStartDate, pEndDate, pUserId);
+            Sql = String.Format(Sql, pCalendarId, pProjectId, pModuleCode, pJob, pJobTypeCode, pContext.Replace("'","''"), pStartDate, pEndDate, pUserId);
             try
             {
                 bool IsUpdate = TCdb.ExecuteSQL(Sql, GlobalVariables.DBConnectionString);
@@ -484,7 +484,7 @@ namespace TimeCardDemo.dao
                         cv.JobTypeCode = (row["JOB_TYPE_CODE"] == DBNull.Value) ? string.Empty : row["JOB_TYPE_CODE"].ToString();
                         //cv.EventContext= (row["EVENT_CONTEXT"] == DBNull.Value) ? string.Empty : row["EVENT_CONTEXT"].ToString().Replace("\'","\\\\\'").Replace("%", "')+'%'+decodeURIComponent('").Replace("[\\n]","\\\\\n");
                         //cv.EventContext = (row["EVENT_CONTEXT"] == DBNull.Value) ? string.Empty : row["EVENT_CONTEXT"].ToString().Replace("%", "')+'%'+decodeURIComponent('").Replace("\n", "\\n");
-                        cv.EventContext = (row["EVENT_CONTEXT"] == DBNull.Value) ? string.Empty : row["EVENT_CONTEXT"].ToString().Replace("%", "')+'%'+decodeURIComponent('").Replace("\n","<br/>");
+                        cv.EventContext = (row["EVENT_CONTEXT"] == DBNull.Value) ? string.Empty : row["EVENT_CONTEXT"].ToString().Replace("'", "\\'").Replace("%", "')+'%'+decodeURIComponent('").Replace("\n","<br/>");
                         cv.StartDate = (row["START_DATE"] == DBNull.Value) ? string.Empty : row["START_DATE"].ToString();
                         cv.EndDate = (row["END_DATE"] == DBNull.Value) ? string.Empty : row["END_DATE"].ToString();
                         CalendarVoList.Add(cv);

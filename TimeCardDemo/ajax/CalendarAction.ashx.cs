@@ -353,7 +353,7 @@ namespace TimeCardDemo.ajax
                             CalendarEvent ce = new CalendarEvent();
                             ce.id = vCalendarVo.CalendarId.ToString();
                             ce.title = "【" + vCalendarVo.Project + "】";
-                            ce.description = HttpContext.Current.Server.UrlDecode(vCalendarVo.EventContext);
+                            ce.description = HttpContext.Current.Server.UrlDecode(vCalendarVo.EventContext.Replace("\\'", "'"));
                             ce.start = calStartDate.ToString("yyyy-MM-dd HH:mm");
                             ce.end = calEndDate.ToString("yyyy-MM-dd HH:mm");
                             ce.allDay = false;
@@ -369,7 +369,7 @@ namespace TimeCardDemo.ajax
                             CalendarEvent ce = new CalendarEvent();
                             ce.id = vCalendarVo.CalendarId.ToString();
                             ce.title = "【" + vCalendarVo.Project + "】";
-                            ce.description = HttpContext.Current.Server.UrlDecode(vCalendarVo.EventContext);
+                            ce.description = HttpContext.Current.Server.UrlDecode(vCalendarVo.EventContext.Replace("\\'", "'"));
                             ce.start = calStartDate.ToString("yyyy-MM-dd HH:mm");
                             ce.end = calEndDate.ToString("yyyy-MM-dd HH:mm");
                             ce.allDay = false;
